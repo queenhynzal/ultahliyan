@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adventure Begins Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="ending" data-prev="5_ready.html">
+  <div class="loading-screen" aria-live="polite">Preparing your adventure...</div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true">
+    <div class="background-layer"></div>
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="particles"></div>
+    <div class="leaves"></div>
+  </div>
+
+  <audio id="backgroundMusic" src="assets/music/birthday-music.mp3" loop preload="auto"></audio>
+  <button class="back-button" type="button" data-back aria-label="Go back">Back</button>
+  <button class="music-toggle" type="button" aria-label="Toggle music">Music</button>
+
+  <main class="page-shell center-layout">
+    <section class="glass-panel ending-panel reveal">
+      <p class="eyebrow">soon</p>
+      <h1>Our adventure begins soon.</h1>
+
+      <div class="memory-progress" aria-label="Memories collected">
+        <div class="progress-top">
+          <span>Memories collected</span>
+          <span>0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <p class="subtitle">See you at luhur.</p>
+      <p class="soft-copy">next time you open this website,<br>i hope these pages won't be empty anymore.</p>
+
+      <!-- COUNTDOWN: Change data-trip-date to your real trip date, using YYYY-MM-DDTHH:MM:SS format. -->
+      <div class="countdown" data-trip-date="2026-08-12T08:00:00">
+        <div><strong data-days>0</strong><span>days</span></div>
+        <div><strong data-hours>0</strong><span>hours</span></div>
+        <div><strong data-minutes>0</strong><span>minutes</span></div>
+        <div><strong data-seconds>0</strong><span>seconds</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <style>
+    html, body, iframe { width: 100%; height: 100%; margin: 0; border: 0; overflow: hidden; }
+    iframe { display: block; }
+  </style>
+</head>
+<body>
+  <audio id="persistentMusic" src="assets/music/birthday-music.mp3" loop preload="auto"></audio>
+  <iframe id="birthdayPage" title="Birthday adventure" allow="autoplay"></iframe>
+
+  <script>
+    const frame = document.getElementById("birthdayPage");
+    const music = document.getElementById("persistentMusic");
+    const firstPage = "index.html";
+    const allowedPages = new Set([
+      firstPage,
+      "1_index.html",
+      "2_letter.html",
+      "3_unfinished.html",
+      "4_gallery.html",
+      "5_ready.html",
+      "6_ending.html"
+    ]);
+
+    let activePage = new URLSearchParams(window.location.search).get("page") || firstPage;
+    if (!allowedPages.has(activePage)) activePage = firstPage;
+
+    function tellFrameMusicState() {
+      frame.contentWindow?.postMessage({ type: "birthday:music-state", playing: !music.paused }, "*");
+    }
+
+    function showPage(pageName, addHistory = true) {
+      if (!allowedPages.has(pageName)) return;
+      activePage = pageName;
+      if (addHistory) history.pushState({ pageName }, "", `player.html?page=${encodeURIComponent(pageName)}`);
+      frame.src = pageName;
+    }
+
+    frame.addEventListener("load", tellFrameMusicState);
+    window.addEventListener("popstate", () => {
+      const pageName = new URLSearchParams(window.location.search).get("page") || firstPage;
+      showPage(pageName, false);
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== frame.contentWindow) return;
+      if (event.data?.type === "birthday:navigate") showPage(event.data.url);
+      if (event.data?.type === "birthday:play-music") {
+        music.volume = 0.34;
+        music.play().then(tellFrameMusicState).catch(() => tellFrameMusicState());
+      }
+      if (event.data?.type === "birthday:prepare-music") {
+        music.volume = 0;
+        music.play().catch(() => {});
+      }
+      if (event.data?.type === "birthday:pause-music") {
+        music.pause();
+        tellFrameMusicState();
+      }
+    });
+
+    showPage(activePage, false);
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make a Wish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="cake" data-next="1_index.html">
+  <div class="loading-screen" aria-live="polite">Preparing your wish...</div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true">
+    <div class="background-layer"></div>
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="particles"></div>
+    <div class="leaves"></div>
+  </div>
+
+  <main class="page-shell center-layout">
+    <section class="glass-panel cake-panel reveal">
+      <p class="eyebrow">one little wish</p>
+      <h1>Make a wish.</h1>
+      <p class="cake-intro">Nyalakan mikrofon, lalu tiup lilinnya.</p>
+
+      <div class="birthday-cake" aria-label="Kue ulang tahun dengan tiga lilin">
+        <div class="candle candle-one"><span class="flame"></span></div>
+        <div class="candle candle-two"><span class="flame"></span></div>
+        <div class="candle candle-three"><span class="flame"></span></div>
+        <div class="cake-layer cake-top"><span class="cake-icing"></span></div>
+        <div class="cake-layer cake-middle"><span class="cake-icing"></span></div>
+        <div class="cake-layer cake-bottom"><span class="cake-icing"></span></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <button class="primary-button" type="button" data-cake-start>Nyalakan mikrofon</button>
+      <p class="cake-hint" data-cake-hint aria-live="polite">Atau langsung tekan tombol di bawah untuk mematikan lilinnya.</p>
+      <button class="primary-button cake-fallback" type="button" data-cake-fallback>Tekan untuk mematikan lilin</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

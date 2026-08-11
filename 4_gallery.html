@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="gallery" data-next="5_ready.html" data-prev="3_unfinished.html">
+  <div class="loading-screen" aria-live="polite">Preparing your adventure...</div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true">
+    <div class="background-layer"></div>
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="particles"></div>
+    <div class="leaves"></div>
+  </div>
+
+  <audio id="backgroundMusic" src="assets/music/birthday-music.mp3" loop preload="auto"></audio>
+  <button class="back-button" type="button" data-back aria-label="Go back">Back</button>
+  <button class="music-toggle" type="button" aria-label="Toggle music">Music</button>
+
+  <main class="page-shell gallery-layout">
+    <section class="gallery-heading reveal">
+      <p class="eyebrow">our future mountain roll</p>
+      <h1>Our Future Memories</h1>
+    </section>
+
+    <section class="polaroid-grid reveal" aria-label="Future memory gallery">
+      <!-- PHOTOS: Later, place your files in the gallery folder and change each data-photo value, for example gallery/first-photo.jpg. -->
+      <button class="polaroid" type="button" data-photo="gallery/first-photo.jpg">
+        <span class="photo-placeholder">photo soon</span>
+        <span class="caption">our first photo</span>
+      </button>
+      <button class="polaroid" type="button" data-photo="gallery/best-view.jpg">
+        <span class="photo-placeholder">photo soon</span>
+        <span class="caption">the view we'll never forget</span>
+      </button>
+      <button class="polaroid" type="button" data-photo="gallery/random-selfie.jpg">
+        <span class="photo-placeholder">photo soon</span>
+        <span class="caption">one random selfie</span>
+      </button>
+      <button class="polaroid" type="button" data-photo="gallery/golden-hour.jpg">
+        <span class="photo-placeholder">photo soon</span>
+        <span class="caption">golden hour</span>
+      </button>
+      <button class="polaroid" type="button" data-photo="gallery/favorite-memory.jpg">
+        <span class="photo-placeholder">photo soon</span>
+        <span class="caption">our favorite moment</span>
+      </button>
+      <button class="polaroid" type="button" data-photo="gallery/still-waiting.jpg">
+        <span class="photo-placeholder">photo soon</span>
+        <span class="caption">waiting for us...</span>
+      </button>
+       <button class="polaroid" type="button" data-photo="gallery/still-waiting.jpg">
+        <span class="photo-placeholder">photo soon</span>
+        <span class="caption">secret.</span>
+      </button>
+    </section>
+
+    <section class="glass-panel slim-panel reveal">
+      <p>let's come back here after our adventure.</p>
+      <button class="primary-button" type="button" data-go="next">Continue</button>
+    </section>
+  </main>
+
+  <div class="memory-popup" role="dialog" aria-live="polite" aria-hidden="true">
+    <p>This memory hasn't happened yet.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

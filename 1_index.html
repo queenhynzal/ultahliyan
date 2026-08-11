@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="opening" data-next="2_letter.html">
+  <div class="loading-screen" aria-live="polite">just a second...
+i made this especially for you.</div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true">
+    <div class="background-layer"></div>
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="particles"></div>
+    <div class="leaves"></div>
+  </div>
+
+  <!-- MUSIC: Replace assets/music/birthday-music.mp3 with your own music file. -->
+  <audio id="backgroundMusic" src="assets/music/birthday-music.mp3" loop preload="auto"></audio>
+
+  <button class="music-toggle" type="button" aria-label="Toggle music">Music</button>
+
+  <main class="page-shell center-layout">
+    <section class="glass-panel opening-panel reveal">
+      <p class="eyebrow">for someone special</p>
+      <h1>Happy Birthday, Ryan.</h1>
+      <p class="soft-copy">i hope today gives you as many reasons to smile<br>as you've given me.</p>
+      <p class="soft-copy">semoga hari ini membawa banyak hal baik buat kamu.</p>
+      <button class="primary-button" type="button" data-go="next">Open</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Birthday Letter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="letter" data-next="3_unfinished.html" data-prev="1_index.html">
+  <div class="loading-screen" aria-live="polite">Preparing your adventure...</div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="scene" aria-hidden="true">
+    <div class="background-layer"></div>
+    <div class="fog fog-one"></div>
+    <div class="fog fog-two"></div>
+    <div class="particles"></div>
+    <div class="leaves"></div>
+  </div>
+
+  <audio id="backgroundMusic" src="assets/music/birthday-music.mp3" loop preload="auto"></audio>
+  <button class="back-button" type="button" data-back aria-label="Go back">Back</button>
+  <button class="music-toggle" type="button" aria-label="Toggle music">Music</button>
+
+  <main class="page-shell">
+    <article class="glass-panel letter-panel reveal">
+      <p class="eyebrow">for you</p>
+      <h1>SELAMAT DATANG DI 20</h1>
+
+      <!-- LETTER: Replace the paragraphs below with your real birthday letter. -->
+      <div class="letter-copy sequential">
+        <p>hi liyann, selamat ulang tahun ya.</p>
+        <p>semoga bahu mu selalu dikuatkan,</p>
+        <p>rejeki dan urusanmu dilancarkan,</p>
+        <p>kesehatanmu selalu dijaga,</p>
+        <p>selalu dikelilingi orang-orang yang baik dan tulus,</p>
+        <p>dan selalu punya alasan untuk hidup yang bahagia.</p>
+        <p>aku tau kamu lagi banyak hal yang bikin capek dan pusing.</p>
+        <p>tapi aku harap kamu bisa tetap semangat dan bahagia.</p>
+        <p>jujur aku bingung mau bikin webnya kaya gimana</p>
+        <p>tapi akhirnya aku bikin website kecil ini.</p>
+        <p>mungkin sekarang masih sederhana.</p>
+        <p>tapi semoga suatu hari nanti, isinya ikut bertambah bersama cerita-cerita yang kita buat.</p>
+        <p>semoga semua doa dan harapan baik kamu pelan-pelan jadi kenyataan.</p>
+        <p>have the happiest birthday 🤍</p>
+      </div>
+
+      <button class="primary-button" type="button" data-go="next">Continue</button>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
